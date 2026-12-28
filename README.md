@@ -36,5 +36,23 @@ On phones, use the on-screen controls.
 5. Add authoritative multiplayer sessions and matchmaking.
 6. Optimize graphics and performance for mobile browsers.
 
+
+## Visual rendering techniques added
+The prototype now uses these techniques, adapted to its city setting:
+1. Procedural surface noise for asphalt and concrete instead of desert sand.
+2. Normal mapping with generated surface detail for road and building surfaces.
+3. Roughness maps to vary matte asphalt, concrete and glossy vehicle paint.
+4. Ambient-occlusion mapping on building surfaces to deepen creases and contact areas.
+5. Soft directional shadows from the sun light.
+6. A back-lit, translucent fabric banner using a subsurface-scattering-inspired material response.
+7. A planar reflector puddle that renders a live reflection of the city scene.
+8. Animated caustic-like ripple lighting on the puddle surface.
+9. Neon edge/rim lighting around the player car to separate it from the background.
+10. Exponential scene fog plus lightweight drifting dust particles for atmospheric depth (not full volumetric ray-marched fog).
+11. Unreal Bloom post-processing for emissive signs and headlights.
+12. ACES filmic tone mapping to balance highlights and shadows.
+
+These are first-pass real-time approximations. They are not a claim of photorealistic final graphics; quality and performance still need testing on target phones and desktop browsers.
+
 ## Project isolation
 NEONVERSE is an independent project. It does not connect to or reuse any supermarket-system database, credentials, tables or user accounts. No game database is configured in this prototype.
