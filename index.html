@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#080b12" />
+    <meta name="description" content="NEONVERSE: Rise of the Outlaw — explore the city, build your reputation, and own the streets." />
+    <title>NEONVERSE: RISE OF THE OUTLAW</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading-screen">
+        <div class="loading-mark">N</div>
+        <div class="loading-title">NEONVERSE</div>
+        <div class="loading-subtitle">RISE OF THE OUTLAW</div>
+        <div class="loading-track"><span></span></div>
+        <div class="loading-copy">BUILDING YOUR CITY...</div>
+      </div>
+      <div id="game-ui" class="hidden">
+        <header class="topbar">
+          <div class="brand"><span class="brand-mark">N</span><div><strong>NEONVERSE</strong><small>RISE OF THE OUTLAW</small></div></div>
+          <div class="top-stats"><span>REP <b id="rep">001</b></span><span>CASH <b id="cash">$2,500</b></span></div>
+        </header>
+        <section class="mission-card">
+          <div class="eyebrow"><i></i> AVAILABLE MISSION</div>
+          <h1>FIRST NIGHT IN THE CITY</h1>
+          <p>Explore the streets. Find your place in Neon City.</p>
+          <div class="mission-footer"><span>OPEN WORLD</span><span>01 / 05</span></div>
+        </section>
+        <div class="location-tag"><span class="location-dot"></span><span id="location">NEON CITY · DOWNTOWN</span></div>
+        <div class="speedometer"><strong id="speed">000</strong><span>KM/H</span></div>
+        <div class="controls-hint" id="desktop-hint">WASD / ARROWS · DRIVE &nbsp; SPACE · HANDBRAKE &nbsp; C · CAMERA</div>
+        <div class="mobile-controls" id="mobile-controls">
+          <div class="dpad">
+            <button data-key="ArrowUp" aria-label="Accelerate">▲</button>
+            <div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowDown" aria-label="Brake">▼</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+          </div>
+          <button class="handbrake" data-key="Space">HANDBRAKE</button>
+        </div>
+        <div class="bottom-note">DEMO BUILD <span>·</span> NEON CITY</div>
+      </div>
+      <div id="error-screen" class="hidden"><h2>THE CITY IS OFFLINE</h2><p id="error-message">Something went wrong while loading the game.</p><button onclick="location.reload()">TRY AGAIN</button></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
