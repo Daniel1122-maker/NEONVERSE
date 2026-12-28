@@ -26,6 +26,8 @@ assert.ok(source.includes('ACESFilmicToneMapping'), 'ACES filmic tone mapping mi
 assert.ok(source.includes('normalMap'), 'Normal mapping setup missing');
 assert.ok(source.includes('roughnessMap'), 'Roughness mapping setup missing');
 assert.ok(source.includes('Reflector'), 'Planar water reflection missing');
+assert.ok(source.includes('rimColor') && source.includes('visorRim'), 'Fresnel rim lighting missing');
+assert.ok(source.includes('transmission'), 'Subsurface-style leaf transmission missing');
 assert.ok(source.includes('caustics'), 'Animated water caustics missing');
 assert.ok(source.includes('FogExp2'), 'Atmospheric fog missing');
 assert.ok(source.includes('function makeTree'), 'Alien vegetation system missing');
