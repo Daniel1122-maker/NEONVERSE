@@ -1,15 +1,33 @@
 # NEONVERSE: RISE OF THE OUTLAW
 
-A browser-based 3D open-world driving prototype. This is the first playable foundation, not the finished game.
+A browser-based 3D open-world action-driving game prototype. The current milestone expands the original driving scene into a playable arcade-style city operation. It is not yet a finished commercial open-world game.
 
-## Current prototype
-- Three.js 3D city district with roads, buildings, skyline and parked traffic
-- Drivable sports coupe with acceleration, braking, steering and handbrake
-- Follow camera with three camera modes
-- Desktop keyboard controls and mobile touch controls
-- HUD with mission briefing, district name and speed display
+## Current playable systems
+
+- Three.js 3D city with downtown blocks, industrial/highway structures, distant skyline, roads and atmospheric fog.
+- Fictional Vortex-style hypercar with metallic paint, glass, spoiler, rims, headlights and rear lights.
+- Driving physics prototype: acceleration, braking/reverse, steering, handbrake and three camera views.
+- Desktop keyboard and mobile touch controls.
+- Fictional pulse-carbine arcade mechanic with ammo, reload, projectile visuals and hostile drone targets.
+- Seven hostile security drones with hit points and rewards.
+- Six collectible encrypted tech caches that reward cash and reputation.
+- Five driving checkpoints with cash rewards.
+- HUD for cash, reputation, speed, ammo, hostile targets and collectibles.
+- Separate browser-only game state; no supermarket-system data, accounts or credentials are used.
+
+## Controls
+
+- W / Up: accelerate
+- S / Down: brake and reverse
+- A / Left and D / Right: steer
+- Space: handbrake
+- F: fire fictional pulse weapon
+- R: reload
+- C: change camera
+- Mobile: on-screen steering, throttle, brake, fire and camera controls
 
 ## Run locally
+
 Requires Node.js 20.19+ or 22.12+.
 
 ```bash
@@ -19,44 +37,29 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Controls
-- W / Up: accelerate
-- S / Down: brake / reverse
-- A / Left and D / Right: steer
-- Space: handbrake
-- C: switch camera
+## Production build
 
-On phones, use the on-screen controls.
+```bash
+npm run build
+npm run preview
+```
 
-## Planned next milestones
-1. Improve driving physics, collisions and traffic AI.
-2. Add player character, on-foot exploration and interaction.
-3. Add mission system, rival gangs, combat and progression.
-4. Add a separate Supabase project for accounts and saved progress.
-5. Add authoritative multiplayer sessions and matchmaking.
-6. Optimize graphics and performance for mobile browsers.
+A GitHub Actions workflow at `.github/workflows/ci.yml` runs dependency installation and the Vite production build on pushes and pull requests.
 
+## Known limitations — do not mistake this milestone for a finished game
 
-## Visual rendering techniques added
-The prototype now uses these techniques, adapted to its city setting:
-1. Procedural surface noise for asphalt and concrete instead of desert sand.
-2. Normal mapping with generated surface detail for road and building surfaces.
-3. Roughness maps to vary matte asphalt, concrete and glossy vehicle paint.
-4. Ambient-occlusion mapping on building surfaces to deepen creases and contact areas.
-5. Soft directional shadows from the sun light.
-6. A back-lit, translucent fabric banner using a subsurface-scattering-inspired material response.
-7. A planar reflector puddle that renders a live reflection of the city scene.
-8. Animated caustic-like ripple lighting on the puddle surface.
-9. Neon edge/rim lighting around the player car to separate it from the background.
-10. Exponential scene fog plus lightweight drifting dust particles for atmospheric depth (not full volumetric ray-marched fog).
-11. Unreal Bloom post-processing for emissive signs and headlights.
-12. ACES filmic tone mapping to balance highlights and shadows.
+- The city and vehicles are currently generated from Three.js primitives; licensed, high-detail vehicle and environment assets have not been integrated.
+- Weapon combat is a simple arcade prototype, not a full combat system.
+- Drones are stationary/hovering targets; advanced enemy AI, pathfinding and tactical behaviors are not implemented.
+- There is no on-foot character, animation system, vehicle garage, vehicle selection, traffic AI, police pursuit, save system, account system, multiplayer, matchmaking, voice chat or server authority yet.
+- Cash and reputation exist only in the current browser session and reset on refresh.
+- No Supabase project or game database is configured. Any future database must be a new, separate project.
+- Browser build checks do not prove stable frame rates or correct behavior on every phone, browser or GPU. Manual device testing is still required.
 
-These are first-pass real-time approximations. They are not a claim of photorealistic final graphics; quality and performance still need testing on target phones and desktop browsers.
+## Visual direction
 
-
-## Reusable visual prompt skills
-See [PROMPT_SKILLS.md](./PROMPT_SKILLS.md) for the 12 reusable visual-direction prompts covering procedural noise, normal and roughness mapping, ambient occlusion, soft shadows, subsurface scattering, planar reflections, water caustics, Fresnel rim lighting, volumetric fog, emissive bloom, and ACES filmic tone mapping. These are written as prompts for guiding future scene and asset creation, with guidance on when each effect is appropriate.
+Use [PROMPT_SKILLS.md](./PROMPT_SKILLS.md) for the 12 reusable visual prompt skills. The renderer uses ACES filmic tone mapping and soft shadows; other advanced effects remain visual-direction goals until implemented and measured.
 
 ## Project isolation
-NEONVERSE is an independent project. It does not connect to or reuse any supermarket-system database, credentials, tables or user accounts. No game database is configured in this prototype.
+
+NEONVERSE is independent from the supermarket system. It does not connect to or reuse supermarket databases, tables, credentials or user accounts.
