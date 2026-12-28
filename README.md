@@ -9,7 +9,9 @@ You are an astronaut and sole known survivor of an expedition ship. After crashi
 ## Current playable prototype
 
 - Intro story screen, planet identity, mission objective and astronaut character.
-- Third-person walking controls for keyboard and mobile touch.
+- Human astronaut with a visible face behind a transparent pressure helmet, twin glass oxygen canisters and life-support backpack.
+- Analog mobile thumbstick, keyboard movement, drag-to-look camera, FOLLOW / ORBIT / PLANET VIEW modes and zoom controls.
+- 1,000 additional procedural environment-detail instances batched into four GPU-friendly groups.
 - Procedurally generated alien terrain, distant mountains, ringed moon, strange trees, glowing plants, crystals, rocks and drifting atmosphere particles.
 - Crash-landed spacecraft, ancient monoliths, reflective lake and three collectible power cores.
 - HUD for oxygen, location, coordinates, mission status and core collection.
@@ -26,7 +28,7 @@ You are an astronaut and sole known survivor of an expedition ship. After crashi
 - S / Down: walk backward
 - A / Left and D / Right: turn
 - E: interact with a nearby power core
-- Mobile: on-screen movement and interact controls
+- Mobile: on-screen thumbstick to move; drag the 3D scene to rotate the view; use camera and zoom controls to inspect the world
 
 ## Run locally
 
@@ -40,7 +42,7 @@ npm run build
 
 ## Important prototype limitations
 
-This is an early playable chapter, not a finished AAA game. The astronaut and world props are procedural Three.js models, not scanned/production character or environment assets. There is no full character animation rig, enemy AI, combat, vehicle system, save persistence, accounts, multiplayer, matchmaking, voice chat or server-authoritative world yet. Oxygen is currently a visual HUD prototype and does not yet cause a fail state. The game needs a production build and real-device performance testing before claiming compatibility across phones.
+This is an early playable chapter, not a finished AAA game. The astronaut is a procedural human-like Three.js character, not a scanned/production character asset. The 1,000 extra details are repeated procedural instances, not 1,000 unique handcrafted gameplay systems. There is no full character animation rig, enemy AI, combat, vehicle system, save persistence, accounts, multiplayer, matchmaking, voice chat or server-authoritative world yet. Oxygen is currently a visual HUD prototype and does not yet cause a fail state. The game needs a production build and real-device performance testing before claiming compatibility across phones.
 
 ## Visual techniques
 
