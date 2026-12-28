@@ -54,5 +54,9 @@ The prototype now uses these techniques, adapted to its city setting:
 
 These are first-pass real-time approximations. They are not a claim of photorealistic final graphics; quality and performance still need testing on target phones and desktop browsers.
 
+
+## Reusable visual prompt skills
+See [PROMPT_SKILLS.md](./PROMPT_SKILLS.md) for the 12 reusable visual-direction prompts covering procedural noise, normal and roughness mapping, ambient occlusion, soft shadows, subsurface scattering, planar reflections, water caustics, Fresnel rim lighting, volumetric fog, emissive bloom, and ACES filmic tone mapping. These are written as prompts for guiding future scene and asset creation, with guidance on when each effect is appropriate.
+
 ## Project isolation
 NEONVERSE is an independent project. It does not connect to or reuse any supermarket-system database, credentials, tables or user accounts. No game database is configured in this prototype.
