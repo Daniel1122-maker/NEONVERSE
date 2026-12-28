@@ -3,31 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#080b12" />
-  <meta name="description" content="NEONVERSE: Rise of the Outlaw — a premium 3D open-world action driving game." />
+  <meta name="theme-color" content="#080d13" />
+  <meta name="description" content="NEONVERSE: Rise of the Outlaw — awaken on Veyra-9, a mysterious living alien world." />
   <title>NEONVERSE: RISE OF THE OUTLAW</title>
 </head>
 <body>
   <div id="app">
-    <div id="loading-screen"><div class="loading-mark">N</div><div class="loading-title">NEONVERSE</div><div class="loading-subtitle">RISE OF THE OUTLAW</div><div class="loading-track"><span></span></div><div class="loading-copy">INITIALIZING NEON CITY...</div></div>
-    <div id="game-ui" class="hidden">
-      <header class="topbar">
-        <div class="brand"><span class="brand-mark">N</span><div><strong>NEONVERSE</strong><small>RISE OF THE OUTLAW</small></div></div>
-        <div class="top-stats"><span>REP <b id="rep">001</b></span><span>CASH <b id="cash">$2,500</b></span></div>
-      </header>
-      <section class="mission-card"><div class="eyebrow"><i></i> STORY OPERATION · 01</div><h1 id="mission-title">THE CITY IS YOURS TO TAKE</h1><p id="mission-copy">Explore Neon City. Collect encrypted tech caches and disable hostile security drones.</p><div class="mission-footer"><span>OPEN WORLD</span><span>LIVE OPERATION</span></div></section>
-      <div class="objective-card"><span>HOSTILE DRONES <b id="targets">0/7</b></span><span>TECH CACHES <b id="caches">0/6</b></span></div>
-      <div class="location-tag"><span class="location-dot"></span><span id="location">NEON CITY · CENTRAL DISTRICT</span></div>
-      <div class="speedometer"><strong id="speed">000</strong><span>KM/H</span></div>
-      <div class="weapon-panel"><div class="weapon-icon">✦</div><div><b>PULSE CARBINE</b><small id="weapon-status">TACTICAL ENERGY SYSTEM</small></div><strong id="ammo">36</strong><button id="reload-button">RELOAD</button></div>
-      <div class="controls-hint">WASD / ARROWS DRIVE · SPACE HANDBRAKE · F FIRE · R RELOAD · C CAMERA</div>
-      <div class="mobile-controls">
-        <div class="dpad"><button data-key="ArrowUp" aria-label="Accelerate">▲</button><div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowDown" aria-label="Brake">▼</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div></div>
-        <div class="action-controls"><button id="camera-button">CAM</button><button id="fire-button">FIRE</button><button class="handbrake" data-key="Space">BRAKE</button></div>
+    <div id="loading-screen"><div class="loading-mark">N</div><div class="loading-title">NEONVERSE</div><div class="loading-subtitle">THE VEYRA-9 EXPEDITION</div><div class="loading-track"><span></span></div><div class="loading-copy">SCANNING UNKNOWN PLANET...</div></div>
+    <section id="intro-screen" class="hidden">
+      <div class="intro-kicker">NEONVERSE ORIGINAL · CHAPTER 01</div>
+      <div class="intro-title">A WORLD<br/><em>THAT REMEMBERS.</em></div>
+      <p class="intro-tag">VEYRA-9 / UNKNOWN REGION / SURVIVOR DETECTED</p>
+      <div class="intro-story">
+        <div class="story-label">THE STORY</div>
+        <h2>THE SIGNAL AFTER SILENCE</h2>
+        <p>Your exploration ship has crashed on Veyra-9, a planet missing from every known star chart. You wake alone beneath unfamiliar skies. Strange forests glow in the distance. A vast lake reflects a ringed moon. Ancient structures pulse beneath the ground — and something is transmitting a signal from below.</p>
+        <p>Your suit is damaged. Your ship is dark. Find its three scattered power cores, explore the living world, and discover why this planet seems to know you.</p>
+        <div class="story-meta"><span>YOU ARE THE ASTRONAUT</span><span>MISSION: SURVIVE & DISCOVER</span></div>
       </div>
-      <div class="bottom-note">EARLY ACCESS BUILD <span>·</span> NEON CITY</div>
+      <button id="begin-button">BEGIN EXPEDITION <span>↗</span></button>
+      <div class="intro-foot">A SINGLE-PLAYER STORY PROTOTYPE · VEYRA-9</div>
+    </section>
+    <div id="game-ui" class="hidden">
+      <header class="topbar"><div class="brand"><span class="brand-mark">N</span><div><strong>NEONVERSE</strong><small>VEYRA-9 EXPEDITION</small></div></div><div class="top-stats"><span>POWER CORES <b id="core-count">0/3</b></span><span>OXYGEN <b id="oxygen-value">100%</b></span></div></header>
+      <section class="mission-card"><div class="eyebrow"><i></i> CHAPTER 01 · SURVIVAL</div><h1 id="mission-title">RECOVER THE SHIP CORES</h1><p id="mission-copy">The crash scattered your ship’s power cores across this strange valley. Find the glowing markers.</p><div class="mission-footer"><span>PLANET VEYRA-9</span><span>EXPEDITION LOG</span></div></section>
+      <div class="location-tag"><span class="location-dot"></span><span id="location">CRASH SITE · VEYRA-9</span></div>
+      <div class="coordinates">SECTOR <b id="coordinates">-25 / 49</b></div>
+      <div class="oxygen-panel"><span>SUIT OXYGEN</span><div class="oxygen-track"><i id="oxygen-fill"></i></div></div>
+      <div class="story-status" id="story-status">FIND THE GLOWING POWER CORES</div>
+      <div class="controls-hint">WASD / ARROWS MOVE · E INTERACT</div>
+      <div class="mobile-controls"><div class="dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div><button id="interact-button">INTERACT</button></div>
+      <div class="bottom-note">EARLY ACCESS STORY BUILD <span>·</span> VEYRA-9</div>
     </div>
-    <div id="error-screen" class="hidden"><h2>THE CITY IS OFFLINE</h2><p id="error-message">Something went wrong while loading the game.</p><button onclick="location.reload()">TRY AGAIN</button></div>
+    <div id="error-screen" class="hidden"><h2>EXPEDITION SYSTEM OFFLINE</h2><p id="error-message">Something went wrong while loading the planet.</p><button onclick="location.reload()">TRY AGAIN</button></div>
   </div>
   <script type="module" src="/src/main.js"></script>
 </body>
