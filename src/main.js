@@ -205,6 +205,12 @@ try {
   const suitMat = new THREE.MeshPhysicalMaterial({ color: 0xe5e8df, metalness: .24, roughness: .38, clearcoat: .5 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x1b2b36, metalness: .55, roughness: .28 });
   const visorMat = new THREE.MeshPhysicalMaterial({ color: 0x142f49, metalness: .82, roughness: .1, clearcoat: 1, emissive: 0x092b42, emissiveIntensity: .35 });
+  const face = new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),new THREE.MeshStandardMaterial({color:0xb97854,roughness:.78}));
+  face.scale.set(.82,1.08,.62); face.position.set(0,3.25,.18); astronaut.add(face);
+  const eyeMat=new THREE.MeshStandardMaterial({color:0x171b20});
+  for(const side of [-1,1]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),eyeMat);eye.position.set(side*.115,3.31,.45);astronaut.add(eye);}
+  const clearHelmet=new THREE.Mesh(new THREE.SphereGeometry(.68,32,24),new THREE.MeshPhysicalMaterial({color:0xbceaff,roughness:.06,transmission:.94,thickness:.12,transparent:true,opacity:.24,ior:1.18,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
+  clearHelmet.position.set(0,3.29,0); astronaut.add(clearHelmet);
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.62, .95, 5, 10), suitMat); torso.position.y = 2.15; torso.castShadow = true; astronaut.add(torso);
   const helmet = new THREE.Mesh(new THREE.SphereGeometry(.59, 24, 20), suitMat); helmet.position.y = 3.28; helmet.castShadow = true; astronaut.add(helmet);
   const visor = new THREE.Mesh(new THREE.SphereGeometry(.48, 24, 18, 0, Math.PI * 2, .2, Math.PI * .65), visorMat);
@@ -218,6 +224,9 @@ try {
   }));
   visorRim.position.copy(helmet.position); visorRim.scale.set(1.02, .8, .58); astronaut.add(visorRim);
   const pack = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.15, .48), darkMat); pack.position.set(0, 2.18, -.62); astronaut.add(pack);
+  const oxygenGlass=new THREE.MeshPhysicalMaterial({color:0x8bdcff,roughness:.08,transmission:.88,thickness:.45,transparent:true,opacity:.62});
+  const oxygenCore=new THREE.MeshStandardMaterial({color:0x8fffd1,emissive:0x2cb987,emissiveIntensity:.9});
+  for(const side of [-1,1]){const tank=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.92,20),oxygenGlass);tank.position.set(side*.43,2.22,-.7);astronaut.add(tank);const gas=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.56,16),oxygenCore);gas.position.set(side*.43,2.15,-.7);astronaut.add(gas);}
   const shoulderParts = [], legParts = [];
   for (const side of [-1, 1]) {
     const arm = new THREE.Group(); arm.position.set(side * .78, 2.55, 0);
@@ -247,9 +256,26 @@ try {
   const dustCount = 650, dustPos = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) { dustPos[i*3]=(Math.random()-.5)*650; dustPos[i*3+1]=Math.random()*55; dustPos[i*3+2]=(Math.random()-.5)*650; }
   dust.geometry.setAttribute('position', new THREE.BufferAttribute(dustPos, 3)); scene.add(dust);
+  // 1,000 extra procedural environment details, drawn in four instanced batches.
+  const detailSpecs=[[new THREE.ConeGeometry(.34,1.15,5),glowLeafMat],[new THREE.DodecahedronGeometry(.42,0),rockMat],[new THREE.SphereGeometry(.24,8,7),crystalMat],[new THREE.CylinderGeometry(.06,.12,.75,6),barkMat]];
+  const detailDummy=new THREE.Object3D();
+  detailSpecs.forEach(([geometry,material],type)=>{const batch=new THREE.InstancedMesh(geometry,material,250);batch.castShadow=type===1;for(let i=0;i<250;i++){detailDummy.position.set((Math.random()-.5)*740,.3+Math.random()*.45,(Math.random()-.5)*740);detailDummy.rotation.set(Math.random()*.4,Math.random()*Math.PI*2,Math.random()*.4);const s=.55+Math.random()*1.5;detailDummy.scale.set(s,s*(.7+Math.random()),s);detailDummy.updateMatrix();batch.setMatrixAt(i,detailDummy.matrix);}batch.instanceMatrix.needsUpdate=true;scene.add(batch);});
 
   const keys = new Set();
   const keyMap = { w: 'ArrowUp', s: 'ArrowDown', a: 'ArrowLeft', d: 'ArrowRight' };
+  let joystickX=0,joystickY=0,cameraYaw=Math.PI,cameraPitch=.32,cameraDistance=9,cameraMode=0;
+  const cameraModes=['FOLLOW','ORBIT','PLANET VIEW'],stickBase=$('#move-pad'),stick=$('#move-stick');let stickPointer=null;
+  function moveStick(e){const r=stickBase.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,limit=r.width*.34,len=Math.max(1,Math.hypot(dx,dy)),scale=Math.min(1,limit/len);joystickX=dx/limit*scale;joystickY=dy/limit*scale;stick.style.transform=`translate(${dx*scale}px,${dy*scale}px)`;}
+  stickBase.addEventListener('pointerdown',e=>{e.preventDefault();stickPointer=e.pointerId;stickBase.setPointerCapture(e.pointerId);moveStick(e);});
+  stickBase.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)moveStick(e);});
+  const releaseStick=()=>{stickPointer=null;joystickX=joystickY=0;stick.style.transform='translate(0,0)';};stickBase.addEventListener('pointerup',releaseStick);stickBase.addEventListener('pointercancel',releaseStick);
+  let cameraPointer=null,lastPX=0,lastPY=0;
+  renderer.domElement.addEventListener('pointerdown',e=>{cameraPointer=e.pointerId;lastPX=e.clientX;lastPY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
+  renderer.domElement.addEventListener('pointermove',e=>{if(cameraPointer!==e.pointerId)return;cameraYaw-=(e.clientX-lastPX)*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+(e.clientY-lastPY)*.004,-.05,1.05);lastPX=e.clientX;lastPY=e.clientY;});
+  const releaseCamera=()=>{cameraPointer=null;};renderer.domElement.addEventListener('pointerup',releaseCamera);renderer.domElement.addEventListener('pointercancel',releaseCamera);
+  $('#camera-button').addEventListener('click',()=>{cameraMode=(cameraMode+1)%3;$('#camera-button').textContent=cameraModes[cameraMode];cameraDistance=cameraMode===2?190:9;cameraPitch=cameraMode===2?.92:.32;});
+  $('#zoom-in').addEventListener('click',()=>{cameraDistance=Math.max(3,cameraDistance-3);cameraMode=1;$('#camera-button').textContent='ORBIT';});
+  $('#zoom-out').addEventListener('click',()=>{cameraDistance=Math.min(240,cameraDistance+5);cameraMode=cameraDistance>45?2:1;$('#camera-button').textContent=cameraModes[cameraMode];});
   addEventListener('keydown', e => {
     const k = keyMap[e.key.toLowerCase()] || e.key;
     if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(k)) { keys.add(k); e.preventDefault(); }
@@ -290,10 +316,8 @@ try {
   function animate(now) {
     requestAnimationFrame(animate);
     const dt = Math.min((now - last) / 1000, .04); last = now;
-    const forward = keys.has('ArrowUp'), back = keys.has('ArrowDown'), left = keys.has('ArrowLeft'), right = keys.has('ArrowRight');
-    const moving = forward || back;
-    const turn = (left ? 1 : 0) - (right ? 1 : 0);
-    const pace = forward ? 15 : back ? -9 : 0;
+    const forward=keys.has('ArrowUp')||joystickY<-.16,back=keys.has('ArrowDown')||joystickY>.16,left=keys.has('ArrowLeft'),right=keys.has('ArrowRight');
+    const moving=forward||back,turn=(left?1:0)-(right?1:0)+joystickX,pace=forward?15:back?-9:0;
     if (moving) astronaut.rotation.y += turn * dt * 1.9;
     else if (turn) astronaut.rotation.y += turn * dt * .85;
     const nextX = astronaut.position.x + Math.sin(astronaut.rotation.y) * pace * dt;
@@ -315,9 +339,9 @@ try {
     const dpos = dust.geometry.attributes.position;
     for (let i = 1; i < dustCount; i++) dpos.array[i*3+1] += Math.sin(now * .0003 + i) * .0007;
     dpos.needsUpdate = true;
-    desiredCamera.set(astronaut.position.x - Math.sin(astronaut.rotation.y) * 9, 5.4, astronaut.position.z - Math.cos(astronaut.rotation.y) * 9);
-    camera.position.lerp(desiredCamera, 1 - Math.pow(.001, dt));
-    camera.lookAt(astronaut.position.x, 2.15, astronaut.position.z + .8);
+    const target=new THREE.Vector3(astronaut.position.x,cameraMode===2?0:2.15,astronaut.position.z);
+    desiredCamera.set(target.x+Math.sin(cameraYaw)*Math.cos(cameraPitch)*cameraDistance,target.y+Math.sin(cameraPitch)*cameraDistance+(cameraMode===2?18:1.5),target.z+Math.cos(cameraYaw)*Math.cos(cameraPitch)*cameraDistance);
+    camera.position.lerp(desiredCamera,1-Math.pow(.001,dt));camera.lookAt(target);
     composer.render();
   }
   camera.position.set(-34, 7, 62); camera.lookAt(-25, 2, 49);
