@@ -20,9 +20,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm install
+      - name: Check JavaScript syntax and project wiring
+        run: npm run check
       - name: Build browser game
         run: npm run build
-      - name: Verify production entry files
-        run: |
-          test -s dist/index.html
-          test -s dist/assets
+      - name: Verify production HTML
+        run: test -s dist/index.html
