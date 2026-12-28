@@ -62,7 +62,8 @@ try {
       const w=12+Math.random()*8, d=12+Math.random()*8, h=12+Math.random()*65;
       buildingPositions.push({x,z,w,d,h});
       const mat=buildingMats[Math.floor(Math.random()*buildingMats.length)];
-      const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      const buildingGeometry=new THREE.BoxGeometry(w,h,d); buildingGeometry.setAttribute('uv2',buildingGeometry.attributes.uv);
+      const b=new THREE.Mesh(buildingGeometry,mat);
       b.position.set(x,h/2,z); b.castShadow=true;b.receiveShadow=true;scene.add(b);
       const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.35,d+.3),new THREE.MeshStandardMaterial({color:0x171d29,roughness:.8}));
       roof.position.set(x,h+.1,z);scene.add(roof);
