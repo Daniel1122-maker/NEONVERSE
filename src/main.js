@@ -209,6 +209,14 @@ try {
   const helmet = new THREE.Mesh(new THREE.SphereGeometry(.59, 24, 20), suitMat); helmet.position.y = 3.28; helmet.castShadow = true; astronaut.add(helmet);
   const visor = new THREE.Mesh(new THREE.SphereGeometry(.48, 24, 18, 0, Math.PI * 2, .2, Math.PI * .65), visorMat);
   visor.scale.set(1.02, .78, .5); visor.position.set(0, 3.3, .43); astronaut.add(visor);
+  // View-angle Fresnel halo gives the helmet a subtle physically inspired rim.
+  const visorRim = new THREE.Mesh(new THREE.SphereGeometry(.625, 24, 20), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+    uniforms: { rimColor: { value: new THREE.Color(0x73dfff) }, power: { value: 2.6 } },
+    vertexShader: 'varying vec3 vNormal; varying vec3 vView; void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vNormal=normalize(normalMatrix*normal);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+    fragmentShader: 'uniform vec3 rimColor; uniform float power; varying vec3 vNormal; varying vec3 vView; void main(){float f=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),power);gl_FragColor=vec4(rimColor,f*.38);}'
+  }));
+  visorRim.position.copy(helmet.position); visorRim.scale.set(1.02, .8, .58); astronaut.add(visorRim);
   const pack = new THREE.Mesh(new THREE.BoxGeometry(.85, 1.15, .48), darkMat); pack.position.set(0, 2.18, -.62); astronaut.add(pack);
   const shoulderParts = [], legParts = [];
   for (const side of [-1, 1]) {
